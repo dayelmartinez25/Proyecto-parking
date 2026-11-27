@@ -1,0 +1,542 @@
+[
+  {
+    "id": "REP-001",
+    "cuadra": "AV-UNIMAG-04",
+    "direccion": "Cl. 29I # 21B-167 (Frente a Tiendas D1)",
+    "lat": 11.22398,
+    "lng": -74.19112,
+    "fecha_hora": "2026-11-26T17:32:00",
+    "categoria": "bloqueo_carril",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto1.jpg",
+    "observacion": "Vehículo particular estacionado sobre la calzada frente a Tiendas D1 (Cl. 29I # 21B-167), pese a contar con bahía de parqueo disponible. En hora pico reduce un carril efectivo y genera congestión vehicular continua."
+  },
+  {
+    "id": "REP-002",
+    "cuadra": "AV-UNIMAG-03",
+    "direccion": "Cl. 29H # 21B-78",
+    "lat": 11.22426,
+    "lng": -74.19152,
+    "fecha_hora": "2026-11-26T17:35:00",
+    "categoria": "doble_fila",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto2.jpg",
+    "observacion": "Obstrucción múltiple sobre Cl. 29H # 21B-78: dos vehículos particulares estacionados en el borde de la calzada junto a una carretilla comercial detenida delante de ellos, reduciendo drásticamente el ancho útil y la fluidez vehicular en hora pico."
+  },
+  {
+    "id": "REP-003",
+    "cuadra": "AV-UNIMAG-05",
+    "direccion": "Cl. 29H # 21F-83 (Esquina)",
+    "lat": 11.22512,
+    "lng": -74.19032,
+    "fecha_hora": "2026-11-26T17:38:00",
+    "categoria": "invasion_anden",
+    "actor": "Vendedor ambulante",
+    "criticidad": {
+      "puntaje": 8,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto3.jpg",
+    "observacion": "Puesto ambulante tipo carretilla estacionado sobre la esquina de Cl. 29H # 21F-83 junto a motocicleta detenida. Invade el paso peatonal y cierra el radio de giro de la intersección, dificultando las maniobras de cruce y elevando el riesgo de colisión en hora pico."
+  },
+  {
+    "id": "REP-004",
+    "cuadra": "AV-UNIMAG-06",
+    "direccion": "Cl. 29H # 32 Cra. 22 (Acceso Portal Universitario)",
+    "lat": 11.22548,
+    "lng": -74.18982,
+    "fecha_hora": "2026-11-26T17:41:00",
+    "categoria": "bloqueo_carril",
+    "actor": "Mototaxi",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto4.jpeg",
+    "observacion": "Aglomeración de mototaxis estacionados en ambos costados de la vía destapada en el acceso de Cl. 29H con Cra. 22 (salida universitaria). El estacionamiento agrupado y los cruces intempestivos generan el mayor cuello de botella y conflicto con el flujo peatonal estudiantil."
+  },
+  {
+    "id": "REP-005",
+    "cuadra": "AV-UNIMAG-06",
+    "direccion": "Cl. 29H # 32 Cra. 22 (Intersección Portal)",
+    "lat": 11.22542,
+    "lng": -74.1899,
+    "fecha_hora": "2026-11-26T17:43:00",
+    "categoria": "bloqueo_carril",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto5.jpg",
+    "observacion": "Vehículo particular detenido de forma prolongada en el centro de la calzada en Cl. 29H con Cra. 22 a la espera de pasajeros, bloqueando la trayectoria de paso y obligando a los demás actores a realizar maniobras evasivas."
+  },
+  {
+    "id": "REP-006",
+    "cuadra": "AV-UNIMAG-04",
+    "direccion": "Cl. 29H Sector Comercial (Paso de retorno)",
+    "lat": 11.22455,
+    "lng": -74.1911,
+    "fecha_hora": "2026-11-26T17:46:00",
+    "categoria": "parqueo_zona_prohibida",
+    "actor": "Mototaxi",
+    "criticidad": {
+      "puntaje": 7,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto6.jpg",
+    "observacion": "Motocicleta estacionada sobre la calzada junto al separador y paso de conexión entre vías (zona señalizada a 30 km/h). Obstruye el ángulo de giro para cambio de sentido y retrasa el paso de vehículos pesados y particulares."
+  },
+  {
+    "id": "REP-007",
+    "cuadra": "AV-UNIMAG-04",
+    "direccion": "Cl. 29I # 21E-28",
+    "lat": 11.22432,
+    "lng": -74.19048,
+    "fecha_hora": "2026-11-26T17:49:00",
+    "categoria": "parqueo_zona_prohibida",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 7,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto7.jpg",
+    "observacion": "Camioneta particular estacionada en zona prohibida demarcada sobre Cl. 29I # 21E-28. Por su envergadura ocupa gran parte del borde vial, reduce el radio de giro en la intersección y ralentiza la circulación en hora pico."
+  },
+  {
+    "id": "REP-008",
+    "cuadra": "AV-UNIMAG-03",
+    "direccion": "Cl. 29H # 21B-48",
+    "lat": 11.22412,
+    "lng": -74.19172,
+    "fecha_hora": "2026-11-26T17:52:00",
+    "categoria": "obstaculizacion_paradero",
+    "actor": "Mototaxi",
+    "criticidad": {
+      "puntaje": 8,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto8.jpg",
+    "observacion": "Dos motocicletas mal estacionadas sobre Cl. 29H # 21B-48 invadiendo aproximadamente 1,5 metros del ancho de la calzada en zona de paso de transporte público, obligando a otros motociclistas a detenerse hasta que la buseta logre franquear el estrechamiento."
+  },
+  {
+    "id": "REP-009",
+    "cuadra": "AV-UNIMAG-03",
+    "direccion": "Cl. 29H # 21B-48 (Zona comercial)",
+    "lat": 11.22416,
+    "lng": -74.19168,
+    "fecha_hora": "2026-11-26T17:55:00",
+    "categoria": "invasion_anden",
+    "actor": "Mototaxi",
+    "criticidad": {
+      "puntaje": 8,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto9.jpg",
+    "observacion": "Estacionamiento agrupado de cuatro motocicletas sobre el borde de calzada y andén frente a establecimientos comerciales en Cl. 29H # 21B-48, restando capacidad vial y peatonal durante la franja pico de la tarde."
+  },
+  {
+    "id": "REP-010",
+    "cuadra": "AV-UNIMAG-04",
+    "direccion": "Cl. 29I # 21B-167 (Frente a Tiendas D1)",
+    "lat": 11.22402,
+    "lng": -74.19108,
+    "fecha_hora": "2026-11-26T17:58:00",
+    "categoria": "bloqueo_carril",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto10.jpeg",
+    "observacion": "Camioneta de gran tamaño detenida obstruendo el carril derecho frente a Tiendas D1 (Cl. 29I # 21B-167), sumada a motocicletas estacionadas sobre la acera peatonal cuyas maniobras de salida interrumpen reiteradamente el flujo en hora pico."
+  },
+  {
+    "id": "REP-011",
+    "cuadra": "AV-UNIMAG-02",
+    "direccion": "Vía secundaria paralela a Cl. 29H (Sector Cra. 21B)",
+    "lat": 11.22372,
+    "lng": -74.19218,
+    "fecha_hora": "2026-11-26T18:01:00",
+    "categoria": "doble_fila",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 7,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "secundaria"
+    },
+    "foto": "datos/fotos/foto11.jpg",
+    "observacion": "Dos automóviles estacionados en fila junto a tres motocicletas sobre el costado izquierdo de una vía secundaria de sección reducida. La ocupación del margen vial limita la visibilidad y compromete la seguridad de peatones y conductores."
+  },
+  {
+    "id": "REP-012",
+    "cuadra": "AV-UNIMAG-04",
+    "direccion": "Cl. 29I # 21B-167 (Tramo comercial)",
+    "lat": 11.22395,
+    "lng": -74.19116,
+    "fecha_hora": "2026-11-26T18:03:00",
+    "categoria": "bloqueo_carril",
+    "actor": "Camión de reparto",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto12.jpeg",
+    "observacion": "Motocarro de carga y motocicleta estacionados sobre el carril de circulación en Cl. 29I # 21B-167, generando un estrangulamiento que reduce la velocidad operativa del corredor."
+  },
+  {
+    "id": "REP-013",
+    "cuadra": "AV-UNIMAG-05",
+    "direccion": "Cl. 29H # 21E-30 (Callejón secundario)",
+    "lat": 11.22488,
+    "lng": -74.19062,
+    "fecha_hora": "2026-11-26T18:05:00",
+    "categoria": "invasion_anden",
+    "actor": "Mototaxi",
+    "criticidad": {
+      "puntaje": 6,
+      "nivel": "Medio",
+      "franja": "pico",
+      "tipoVia": "secundaria"
+    },
+    "foto": "datos/fotos/foto13.jpg",
+    "observacion": "Saturación crítica en vía secundaria estrecha (2,5 a 3 metros de ancho) en Cl. 29H # 21E-30, donde aproximadamente diez motocicletas estacionadas en ambos márgenes reducen la sección transitable casi a la mitad e invaden el borde peatonal."
+  },
+  {
+    "id": "REP-014",
+    "cuadra": "AV-UNIMAG-05",
+    "direccion": "Cl. 29H # 21F-78 (Proximidad intersección)",
+    "lat": 11.22505,
+    "lng": -74.1904,
+    "fecha_hora": "2026-11-26T18:08:00",
+    "categoria": "parqueo_zona_prohibida",
+    "actor": "Mototaxi",
+    "criticidad": {
+      "puntaje": 7,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto14.jpeg",
+    "observacion": "Motocicleta estacionada sobre la calzada en Cl. 29H # 21F-78 en proximidad a una intersección vial, incrementando la congestión y dificultando las maniobras de cambio de dirección en hora pico."
+  },
+  {
+    "id": "REP-015",
+    "cuadra": "AV-UNIMAG-03",
+    "direccion": "Cl. 29H # 21B-78 (Sector gastronómico)",
+    "lat": 11.22422,
+    "lng": -74.19156,
+    "fecha_hora": "2026-11-26T18:10:00",
+    "categoria": "bloqueo_carril",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": "datos/fotos/foto15.jpeg",
+    "observacion": "Tres motocicletas y un automóvil blanco estacionados frente a un restaurante en Cl. 29H # 21B-78, ocupando más del 30 % del ancho de la calzada y deteriorando severamente el nivel de servicio vial durante la hora pico."
+  },
+  {
+    "id": "REP-016",
+    "cuadra": "AV-UNIMAG-07",
+    "direccion": "Frente a Portal Universitario (Portería Principal)",
+    "lat": 11.22572,
+    "lng": -74.18935,
+    "fecha_hora": "2026-11-26T07:20:00",
+    "categoria": "obstaculizacion_paradero",
+    "actor": "Taxi",
+    "criticidad": {
+      "puntaje": 8,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Fila de taxis detenidos sobre la zona de ascenso y descenso frente al Portal Universitario durante el ingreso académico de las 7:30 a. m., bloqueando el acceso de rutas de transporte colectivo."
+  },
+  {
+    "id": "REP-017",
+    "cuadra": "AV-UNIMAG-07",
+    "direccion": "Portal Universitario - Costado Cra. 22",
+    "lat": 11.22566,
+    "lng": -74.18944,
+    "fecha_hora": "2026-11-26T12:15:00",
+    "categoria": "bloqueo_carril",
+    "actor": "Mototaxi",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Concentración de mototaxis ocupando el carril derecho en la salida del mediodía frente al Portal Universitario, generando represa vehicular hacia la Carrera 22."
+  },
+  {
+    "id": "REP-018",
+    "cuadra": "AV-UNIMAG-07",
+    "direccion": "Andén acceso peatonal Portal Universitario",
+    "lat": 11.22578,
+    "lng": -74.18928,
+    "fecha_hora": "2026-11-26T17:25:00",
+    "categoria": "invasion_anden",
+    "actor": "Vendedor ambulante",
+    "criticidad": {
+      "puntaje": 8,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Puestos estacionarios de alimentos ubicados sobre la franja de circulación peatonal frente a la portería principal, obligando a los estudiantes a descender a la calzada."
+  },
+  {
+    "id": "REP-019",
+    "cuadra": "AV-UNIMAG-07",
+    "direccion": "Cl. 29H3 frente a bahía universitaria",
+    "lat": 11.2256,
+    "lng": -74.18952,
+    "fecha_hora": "2026-11-26T10:10:00",
+    "categoria": "parqueo_zona_prohibida",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 5,
+      "nivel": "Medio",
+      "franja": "valle",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Automóvil particular estacionado en zona demarcada con prohibición frente al acceso universitario en franja valle de media mañana."
+  },
+  {
+    "id": "REP-020",
+    "cuadra": "AV-UNIMAG-01",
+    "direccion": "Cruce Av. del Ferrocarril con Cl. 29H3",
+    "lat": 11.22315,
+    "lng": -74.19285,
+    "fecha_hora": "2026-11-26T07:35:00",
+    "categoria": "obstaculizacion_paradero",
+    "actor": "Buseta / Transporte público",
+    "criticidad": {
+      "puntaje": 8,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Detención prolongada de buseta de transporte público en la boca de entrada de la Cl. 29H3 desde la Av. del Ferrocarril, bloqueando el giro de ingreso al corredor."
+  },
+  {
+    "id": "REP-021",
+    "cuadra": "AV-UNIMAG-01",
+    "direccion": "Cl. 29H3 # 19A-24 (Esquina Av. Ferrocarril)",
+    "lat": 11.22324,
+    "lng": -74.19272,
+    "fecha_hora": "2026-11-26T12:25:00",
+    "categoria": "doble_fila",
+    "actor": "Taxi",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Taxis estacionados en doble fila esperando pasajeros en la intersección con Av. del Ferrocarril, reduciendo la capacidad de evacuación del corredor."
+  },
+  {
+    "id": "REP-022",
+    "cuadra": "AV-UNIMAG-01",
+    "direccion": "Cl. 29H3 entre Av. Ferrocarril y Cra. 21A",
+    "lat": 11.22335,
+    "lng": -74.1926,
+    "fecha_hora": "2026-11-26T14:40:00",
+    "categoria": "invasion_anden",
+    "actor": "Vendedor ambulante",
+    "criticidad": {
+      "puntaje": 4,
+      "nivel": "Bajo",
+      "franja": "valle",
+      "tipoVia": "secundaria"
+    },
+    "foto": null,
+    "observacion": "Carretilla estacionada parcialmente sobre el andén norte en horario valle, con impacto bajo sobre el flujo vehicular."
+  },
+  {
+    "id": "REP-023",
+    "cuadra": "AV-UNIMAG-02",
+    "direccion": "Cl. 29H3 Sector Cra. 21A - Cra. 21B",
+    "lat": 11.22368,
+    "lng": -74.19225,
+    "fecha_hora": "2026-11-26T09:45:00",
+    "categoria": "parqueo_zona_prohibida",
+    "actor": "Camión de reparto",
+    "criticidad": {
+      "puntaje": 5,
+      "nivel": "Medio",
+      "franja": "valle",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Vehículo de distribución de bebidas estacionado sobre el costado derecho durante maniobra de descargue comercial en franja valle."
+  },
+  {
+    "id": "REP-024",
+    "cuadra": "AV-UNIMAG-02",
+    "direccion": "Cl. 29H3 # 21A-52",
+    "lat": 11.2238,
+    "lng": -74.1921,
+    "fecha_hora": "2026-11-26T15:15:00",
+    "categoria": "parqueo_zona_prohibida",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 3,
+      "nivel": "Bajo",
+      "franja": "valle",
+      "tipoVia": "secundaria"
+    },
+    "foto": null,
+    "observacion": "Vehículo particular estacionado sobre margen residencial de la Cl. 29H3 en horario de baja demanda vehicular."
+  },
+  {
+    "id": "REP-025",
+    "cuadra": "AV-UNIMAG-06",
+    "direccion": "Cl. 29H3 acercamiento Carrera 22",
+    "lat": 11.22536,
+    "lng": -74.18998,
+    "fecha_hora": "2026-11-26T12:35:00",
+    "categoria": "doble_fila",
+    "actor": "Taxi",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Taxis detenidos en doble fila antes del cruce con Carrera 22 durante el cambio de jornada académica del mediodía."
+  },
+  {
+    "id": "REP-026",
+    "cuadra": "AV-UNIMAG-06",
+    "direccion": "Esquina Cl. 29H3 con Carrera 22",
+    "lat": 11.22552,
+    "lng": -74.18975,
+    "fecha_hora": "2026-11-26T07:45:00",
+    "categoria": "obstaculizacion_paradero",
+    "actor": "Buseta / Transporte público",
+    "criticidad": {
+      "puntaje": 8,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Buseta detenida sobre la esquina de Carrera 22 dejando pasajeros fuera de bahía, bloqueando la visibilidad del cruce."
+  },
+  {
+    "id": "REP-027",
+    "cuadra": "AV-UNIMAG-05",
+    "direccion": "Cl. 29H3 Sector Cra. 21E",
+    "lat": 11.22492,
+    "lng": -74.19055,
+    "fecha_hora": "2026-11-26T11:10:00",
+    "categoria": "parqueo_zona_prohibida",
+    "actor": "Camión de reparto",
+    "criticidad": {
+      "puntaje": 5,
+      "nivel": "Medio",
+      "franja": "valle",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Camión de reparto estacionado frente a tienda de barrio sobre Cl. 29H3 en franja valle, ocupando medio carril."
+  },
+  {
+    "id": "REP-028",
+    "cuadra": "AV-UNIMAG-04",
+    "direccion": "Cl. 29I Sector Comercial Cra. 21D",
+    "lat": 11.22418,
+    "lng": -74.19075,
+    "fecha_hora": "2026-11-26T10:40:00",
+    "categoria": "invasion_anden",
+    "actor": "Mototaxi",
+    "criticidad": {
+      "puntaje": 6,
+      "nivel": "Medio",
+      "franja": "valle",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Motocicletas estacionadas sobre la acera frente a locales de fotocopiado y cafeterías en horario valle."
+  },
+  {
+    "id": "REP-029",
+    "cuadra": "AV-UNIMAG-03",
+    "direccion": "Cl. 29H3 entre Cra. 21B y Cra. 21C",
+    "lat": 11.22434,
+    "lng": -74.19142,
+    "fecha_hora": "2026-11-26T16:10:00",
+    "categoria": "parqueo_zona_prohibida",
+    "actor": "Vehículo particular",
+    "criticidad": {
+      "puntaje": 5,
+      "nivel": "Medio",
+      "franja": "valle",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Automóvil estacionado en zona señalizada con prohibición de parqueo antes del inicio de la hora pico vespertina."
+  },
+  {
+    "id": "REP-030",
+    "cuadra": "AV-UNIMAG-07",
+    "direccion": "Cl. 29H3 Frente a Portal Universitario (Costado Norte)",
+    "lat": 11.22575,
+    "lng": -74.18931,
+    "fecha_hora": "2026-11-26T18:15:00",
+    "categoria": "bloqueo_carril",
+    "actor": "Taxi",
+    "criticidad": {
+      "puntaje": 9,
+      "nivel": "Alto",
+      "franja": "pico",
+      "tipoVia": "arterial"
+    },
+    "foto": null,
+    "observacion": "Acumulación de taxis y vehículos particulares en espera frente al Portal Universitario al cierre de la jornada vespertina, saturando ambos sentidos de circulación."
+  }
+]

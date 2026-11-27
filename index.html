@@ -1,222 +1,347 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Control de Mal Parqueo e Invasión de Espacio Público — Santa Marta</title>
+    <meta name="description" content="Sistema de monitoreo, mapa de calor y reporte de mal parqueo e invasión del espacio público en Santa Marta (Zona Piloto: Corredor Av. del Ferrocarril - Portal Universitario)." />
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <title>Control de Mal Parqueo | Unimagdalena</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="estilos.css" />
 
-    <!-- Estilos de la aplicación -->
-    <link rel="stylesheet" href="style.css">
+    <script>
+      (function() {
+        try {
+          const origGetContext = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function(type, attribs) {
+            if (type === '2d') {
+              attribs = Object.assign({ willReadFrequently: true }, attribs);
+            }
+            return origGetContext.call(this, type, attribs);
+          };
+          const origGetImageData = CanvasRenderingContext2D.prototype.getImageData;
+          CanvasRenderingContext2D.prototype.getImageData = function(sx, sy, sw, sh, settings) {
+            if (sw <= 0 || sh <= 0) {
+              return this.createImageData(1, 1);
+            }
+            return origGetImageData.call(this, sx, sy, sw, sh, settings);
+          };
+        } catch (e) {
+          console.debug('Canvas safety patch:', e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="header-institucional">
+      <div class="header-container">
+        <div class="header-brand">
+          <div class="escudo-badge" aria-hidden="true">🏛️</div>
+          <div class="header-titles">
+            <h1>Control de Mal Parqueo e Invasión de Espacio Público — Santa Marta</h1>
+            <p>
+              <span>Zona Piloto: Corredor Av. del Ferrocarril - Portal Universitario (Cl. 29H / Cl. 29I)</span>
+              <span class="separador-punto">·</span>
+              <span>Control Urbano y Veeduría Ciudadana</span>
+            </p>
+          </div>
+        </div>
 
-    <!-- Estilos de Leaflet -->
-    <link rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-</head>
-
-<body>
-
-    <!-- ENCABEZADO -->
-    <header>
-        <h1>Control de Mal Parqueo</h1>
-        <p>Universidad del Magdalena · Santa Marta</p>
+        <nav class="nav-vistas" aria-label="Navegación de vistas">
+          <button type="button" id="btn-vista-tablero" class="btn-nav-tab activo" aria-selected="true" role="tab">
+            <span>🗺️ Tablero y Mapa</span>
+          </button>
+          <button type="button" id="btn-vista-captura" class="btn-nav-tab" aria-selected="false" role="tab">
+            <span>📋 Captura en Campo</span>
+          </button>
+        </nav>
+      </div>
     </header>
 
-    <!-- MENÚ DE NAVEGACIÓN -->
-    <nav>
-        <button onclick="mostrarSeccion('inicio')">
-            Inicio
-        </button>
+    <main class="main-layout" id="app-container">
+      
+      <!-- VISTA 1: TABLERO OPERATIVO Y MAPA DE CALOR -->
+      <section id="vista-tablero" class="vista activa" role="tabpanel" aria-labelledby="btn-vista-tablero">
+        
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Reportes Totales</span>
+            <span class="kpi-valor" id="kpi-total-reportes">--</span>
+            <span class="kpi-subtexto" id="kpi-reportes-sub">Censo y campo local</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Criticidad Promedio</span>
+            <span class="kpi-valor" id="kpi-promedio-criticidad">--</span>
+            <span class="kpi-subtexto">Escala de 1 a 9 pts</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Tramo Más Crítico</span>
+            <span class="kpi-valor" id="kpi-cuadra-critica" style="font-size: 1.05rem; font-family: var(--font-family);">Cargando...</span>
+            <span class="kpi-subtexto" id="kpi-cuadra-sub">Mayor acumulación</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Actor Más Recurrente</span>
+            <span class="kpi-valor" id="kpi-actor-frecuente" style="font-size: 1.05rem; font-family: var(--font-family);">Cargando...</span>
+            <span class="kpi-subtexto">Principal infractor</span>
+          </div>
+        </div>
 
-        <button onclick="mostrarSeccion('registrar')">
-            Registrar incidente
-        </button>
+        <div class="tablero-grid">
+          <div class="mapa-card">
+            <div class="mapa-toolbar">
+              <div class="mapa-toolbar-grupos">
+                <label class="toggle-chip" title="Activar o desactivar mapa de calor">
+                  <input type="checkbox" id="toggle-heatmap" checked />
+                  <span>🔥 Mapa de Calor</span>
+                </label>
+                <label class="toggle-chip" title="Activar o desactivar marcadores individuales">
+                  <input type="checkbox" id="toggle-marcadores" checked />
+                  <span>📍 Incidentes</span>
+                </label>
+              </div>
 
-        <button onclick="mostrarSeccion('mapa')">
-            Mapa de calor
-        </button>
-
-        <button onclick="mostrarSeccion('reportes')">
-            Reportes
-        </button>
-    </nav>
-
-    <main>
-
-        <!-- SECCIÓN INICIO -->
-        <section id="inicio" class="seccion activa">
-
-            <h2>Panel principal</h2>
-
-            <div class="estadisticas">
-
-                <article>
-                    <h3 id="totalReportes">0</h3>
-                    <p>Incidentes registrados</p>
-                </article>
-
-                <article>
-                    <h3 id="criticidadAlta">0</h3>
-                    <p>Incidentes de criticidad alta</p>
-                </article>
-
-                <article>
-                    <h3 id="totalCuadras">6</h3>
-                    <p>Cuadras estudiadas</p>
-                </article>
-
+              <div class="mapa-toolbar-grupos">
+                <button type="button" class="btn-accion-secundario" id="btn-centrar-unimag" title="Centrar vista en todo el corredor Cl. 29H / Cl. 29I">
+                  <span>🎓 Centrar Corredor</span>
+                </button>
+              </div>
             </div>
 
-            <h3>Bienvenido al sistema</h3>
+            <div id="mapa" role="region" aria-label="Mapa de calor de mal parqueo en Santa Marta"></div>
 
-            <p>
-                Registra, analiza y visualiza incidentes de mal parqueo
-                e invasión del espacio público.
-            </p>
+            <div class="mapa-leyenda">
+              <span class="leyenda-titulo">Nivel de Criticidad:</span>
+              <div class="leyenda-items">
+                <span class="leyenda-item">
+                  <span class="leyenda-color color-alto"></span>
+                  <span>Alto (7 - 9 pts)</span>
+                </span>
+                <span class="leyenda-item">
+                  <span class="leyenda-color color-medio"></span>
+                  <span>Medio (5 - 6 pts)</span>
+                </span>
+                <span class="leyenda-item">
+                  <span class="leyenda-color color-bajo"></span>
+                  <span>Bajo (0 - 4 pts)</span>
+                </span>
+                <span class="leyenda-item" style="color: var(--text-muted); font-size: 0.72rem;">
+                  <span>Corredor Cl. 29H / Cl. 29I · Santa Marta</span>
+                </span>
+              </div>
+            </div>
+          </div>
 
-        </section>
+          <aside class="tablero-sidebar">
+            <div class="panel-card" id="panel-filtros">
+              <div class="panel-header">
+                <h2><span>🔍</span> Filtros de Análisis</h2>
+                <button type="button" class="btn-accion-secundario" id="btn-limpiar-filtros" style="padding: 0.25rem 0.55rem; font-size: 0.72rem;">
+                  Limpiar
+                </button>
+              </div>
 
-        <!-- SECCIÓN REGISTRAR INCIDENTE -->
-        <section id="registrar" class="seccion">
-
-            <h2>Registrar incidente</h2>
-
-            <form id="formularioIncidente">
-
-                <!-- CUADRA -->
-                <label for="cuadra">Cuadra</label>
-
-                <select id="cuadra" required>
-                    <option value="C1">C1</option>
-                    <option value="C2">C2</option>
-                    <option value="C3">C3</option>
-                    <option value="C4">C4</option>
-                    <option value="C5">C5</option>
-                    <option value="C6">C6</option>
+              <div class="filtro-grupo">
+                <label for="filtro-cuadra">Tramo del Corredor:</label>
+                <select id="filtro-cuadra" class="select-control">
+                  <option value="">Todos los tramos</option>
+                  <option value="AV-UNIMAG-01">Tramo 1: Cruce Av. del Ferrocarril - Cra 21A</option>
+                  <option value="AV-UNIMAG-02">Tramo 2: Sector Cra 21A - Cra 21B</option>
+                  <option value="AV-UNIMAG-03">Tramo 3: Sector Cra 21B - Cra 21C</option>
+                  <option value="AV-UNIMAG-04">Tramo 4: Tramo Medio Comercial</option>
+                  <option value="AV-UNIMAG-05">Tramo 5: Sector Cra 21E</option>
+                  <option value="AV-UNIMAG-06">Tramo 6: Acercamiento Carrera 22 / Portal</option>
+                  <option value="AV-UNIMAG-07">Tramo 7: Frente a Portal Universitario</option>
                 </select>
+              </div>
 
-                <!-- CATEGORÍA -->
-                <label for="categoria">Categoría</label>
-
-                <select id="categoria" required>
-                    <option value="doble_fila">
-                        Estacionamiento prohibido o doble fila
-                    </option>
-
-                    <option value="bloqueo">
-                        Bloqueo de rampa, cebra o paradero
-                    </option>
-
-                    <option value="anden">
-                        Invasión del andén por comercio o mercancía
-                    </option>
+              <div class="filtro-grupo">
+                <label for="filtro-franja">Franja Horaria:</label>
+                <select id="filtro-franja" class="select-control">
+                  <option value="">Todas las franjas</option>
+                  <option value="pico">Horas Pico (Entrada/Salida académica)</option>
+                  <option value="valle">Horas Valle</option>
                 </select>
+              </div>
 
-                <!-- ACTOR -->
-                <label for="actor">Actor</label>
-
-                <select id="actor" required>
-                    <option value="Vehículo particular">
-                        Vehículo particular
-                    </option>
-
-                    <option value="Motocicleta">
-                        Motocicleta
-                    </option>
-
-                    <option value="Vehículo de carga descargando">
-                        Vehículo de carga descargando
-                    </option>
-
-                    <option value="Mobiliario comercial">
-                        Mobiliario comercial
-                    </option>
+              <div class="filtro-grupo">
+                <label for="filtro-categoria">Tipo de Infracción:</label>
+                <select id="filtro-categoria" class="select-control">
+                  <option value="">Todas las categorías</option>
+                  <option value="bloqueo_carril">Bloqueo de carril</option>
+                  <option value="doble_fila">Estacionamiento en doble fila</option>
+                  <option value="invasion_anden">Invasión de andén peatonal</option>
+                  <option value="obstaculizacion_paradero">Obstaculización de paradero</option>
+                  <option value="parqueo_zona_prohibida">Parqueo en zona prohibida</option>
                 </select>
+              </div>
 
-                <!-- TIPO DE VÍA -->
-                <label for="tipoVia">Tipo de vía</label>
-
-                <select id="tipoVia" required>
-                    <option value="arterial">
-                        Vía arterial
-                    </option>
-
-                    <option value="secundaria">
-                        Vía secundaria
-                    </option>
+              <div class="filtro-grupo">
+                <label for="filtro-actor">Actor Infractor:</label>
+                <select id="filtro-actor" class="select-control">
+                  <option value="">Todos los actores</option>
+                  <option value="Mototaxi">Mototaxi</option>
+                  <option value="Taxi">Taxi</option>
+                  <option value="Vehículo particular">Vehículo particular</option>
+                  <option value="Buseta / Transporte público">Buseta / Transporte público</option>
+                  <option value="Vendedor ambulante">Vendedor ambulante</option>
+                  <option value="Camión de reparto">Camión de reparto</option>
                 </select>
+              </div>
+            </div>
 
-                <!-- FRANJA HORARIA -->
-                <label for="franja">Franja horaria</label>
+            <div class="panel-card" id="panel-resumen">
+              <div class="panel-header">
+                <h2><span>📊</span> Top 5 Tramos Críticos</h2>
+                <button type="button" class="btn-accion-secundario" id="btn-imprimir-resumen" style="padding: 0.25rem 0.55rem; font-size: 0.72rem;" title="Imprimir informe operativo oficial">
+                  🖨️ Imprimir
+                </button>
+              </div>
 
-                <select id="franja" required>
-                    <option value="pico">
-                        Hora pico
-                    </option>
+              <div class="top-cuadras-lista" id="top-cuadras-lista"></div>
 
-                    <option value="valle">
-                        Hora valle
-                    </option>
-                </select>
+              <div class="recomendacion-box" id="caja-recomendacion">
+                <h4><span>⚠️</span> Recomendación Operativa</h4>
+                <p id="recomendacion-operativa">Calculando prioridad operativa...</p>
+                <div class="recomendacion-regla" id="regla-recomendacion"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
 
-                <!-- OBSERVACIONES -->
-                <label for="observaciones">Observaciones</label>
+      <!-- VISTA 2: FORMULARIO DE CAPTURA RÁPIDA CON MINI-MAPA -->
+      <section id="vista-captura" class="vista" role="tabpanel" aria-labelledby="btn-vista-captura">
+        <div class="captura-container">
+          <div class="formulario-card">
+            <div class="form-header">
+              <h2>Registro Rápido de Infracción</h2>
+              <p>Reporte ciudadano en menos de 30 segundos — Zona Piloto Santa Marta.</p>
+            </div>
 
-                <textarea
-                    id="observaciones"
-                    placeholder="Describe el incidente">
-                </textarea>
+            <form id="form-captura">
+              <div class="form-grid">
+                
+                <div class="campo-form">
+                  <label for="campo-cuadra" class="campo-label">1. Tramo / Cuadra *</label>
+                  <select id="campo-cuadra" class="select-control" required>
+                    <option value="" disabled selected>Seleccione el tramo de la vía...</option>
+                    <option value="AV-UNIMAG-01">Tramo 1: Cruce Av. del Ferrocarril - Cra 21A (Cl. 29H / Cl. 29I)</option>
+                    <option value="AV-UNIMAG-02">Tramo 2: Sector Cra 21A - Cra 21B (Cl. 29H / Cl. 29I)</option>
+                    <option value="AV-UNIMAG-03">Tramo 3: Sector Cra 21B - Cra 21C (Cl. 29H / Cl. 29I)</option>
+                    <option value="AV-UNIMAG-04">Tramo 4: Tramo Medio Comercial (Cl. 29H / Cl. 29I)</option>
+                    <option value="AV-UNIMAG-05">Tramo 5: Sector Cra 21E (Cl. 29H / Cl. 29I)</option>
+                    <option value="AV-UNIMAG-06">Tramo 6: Acercamiento Carrera 22 / Portal</option>
+                    <option value="AV-UNIMAG-07">Tramo 7: Frente a Portal Universitario / Portería Principal</option>
+                  </select>
+                </div>
 
-                <!-- BOTÓN GUARDAR -->
-                <button type="submit">
-                    Guardar incidente
+                <!-- Mini-Mapa Interactivo para Fijar el Pin (Sin escribir coordenadas) -->
+                <div class="campo-form">
+                  <label class="campo-label">2. Buscar y Fijar en el Mapa *</label>
+                  <div class="coordenadas-box">
+                    <input type="hidden" id="campo-lat" value="11.224600" required />
+                    <input type="hidden" id="campo-lng" value="-74.193100" required />
+
+                    <div id="mini-mapa-captura" aria-label="Mini-mapa para fijar el punto exacto de la infracción"></div>
+
+                    <div id="estado-ubicacion-pin" class="estado-ubicacion-badge">
+                      📍 Toca el mapa o arrastra el pin azul al punto exacto de la obstrucción.
+                    </div>
+
+                    <div class="btn-gps-grupo">
+                      <button type="button" class="btn-gps" id="btn-obtener-gps">
+                        <span>📡 Usar GPS del Celular</span>
+                      </button>
+                      <button type="button" class="btn-gps" id="btn-gps-unimag">
+                        <span>🏛️ Fijar Portal Unimagdalena</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="campo-form">
+                  <label for="campo-categoria" class="campo-label">3. Tipo de Infracción / Categoría *</label>
+                  <select id="campo-categoria" class="select-control" required>
+                    <option value="" disabled selected>Seleccione el tipo de infracción...</option>
+                    <option value="bloqueo_carril">Bloqueo total o parcial de carril de circulación</option>
+                    <option value="doble_fila">Estacionamiento en doble fila</option>
+                    <option value="invasion_anden">Invasión de andén / espacio peatonal</option>
+                    <option value="obstaculizacion_paradero">Obstaculización de paradero de buses</option>
+                    <option value="parqueo_zona_prohibida">Parqueo en zona prohibida demarcada</option>
+                  </select>
+                </div>
+
+                <div class="campo-form">
+                  <label for="campo-actor" class="campo-label">4. Actor Infractor *</label>
+                  <select id="campo-actor" class="select-control" required>
+                    <option value="" disabled selected>Seleccione el actor...</option>
+                    <option value="Mototaxi">Mototaxi</option>
+                    <option value="Taxi">Taxi</option>
+                    <option value="Vehículo particular">Vehículo particular (Automóvil/Camioneta)</option>
+                    <option value="Buseta / Transporte público">Buseta / Transporte público</option>
+                    <option value="Vendedor ambulante">Vendedor ambulante / Carretilla</option>
+                    <option value="Camión de reparto">Camión de reparto / Carga comercial</option>
+                  </select>
+                </div>
+
+                <div class="campo-form">
+                  <label class="campo-label">5. Evidencia Fotográfica (Opcional)</label>
+                  <div class="upload-box" id="dropzone-foto" onclick="document.getElementById('campo-foto').click()">
+                    <span>📷 Toca para tomar foto o seleccionar imagen (JPG, PNG o WEBP)</span>
+                    <input type="file" id="campo-foto" accept="image/jpeg,image/png,image/webp" capture="environment" style="display: none;" />
+                    <img id="preview-foto" class="preview-imagen" alt="Previsualización de la foto de evidencia" />
+                  </div>
+
+                  <label class="confirmacion-foto-box" id="caja-confirmar-foto">
+                    <input type="checkbox" id="check-confirmar-foto" />
+                    <span>Confirmo que la imagen muestra una obstrucción real en la vía o andén (sin contenido ajeno).</span>
+                  </label>
+
+                  <span class="campo-ayuda">Filtro activo: admite fotos reales de cámara (&ge;400px) y las comprime a 800px.</span>
+                </div>
+
+                <button type="submit" class="btn-submit-captura" id="btn-guardar-reporte">
+                  <span>💾 Guardar Reporte en Local</span>
                 </button>
 
+              </div>
             </form>
+          </div>
 
-        </section>
-
-        <!-- SECCIÓN MAPA -->
-        <section id="mapa" class="seccion">
-
-            <h2>Mapa de calor</h2>
-
-            <p>
-                Visualización geográfica de los incidentes registrados.
-            </p>
-
-            <div id="mapaIncidentes"></div>
-
-        </section>
-
-        <!-- SECCIÓN REPORTES -->
-        <section id="reportes" class="seccion">
-
-            <h2>Reportes y análisis</h2>
-
-            <div id="listaReportes"></div>
-
-        </section>
+          <div class="gestion-datos-card">
+            <h3>Gestión y Respaldo de Datos Académicos</h3>
+            <p>Los reportes capturados se almacenan localmente en el navegador (localStorage). Puede exportar el archivo JSON o importar datos de censo.</p>
+            <div class="gestion-botones">
+              <button type="button" class="btn-accion-secundario" id="btn-exportar-json">
+                <span>📥 Exportar JSON</span>
+              </button>
+              <button type="button" class="btn-accion-secundario" id="btn-importar-json">
+                <span>📤 Importar JSON</span>
+              </button>
+              <input type="file" id="input-archivo-json" accept=".json" style="display: none;" />
+              <button type="button" class="btn-accion-secundario" id="btn-restablecer-datos">
+                <span>🔄 Recargar Censo Inicial</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
     </main>
 
-    <!-- PIE DE PÁGINA -->
-    <footer>
-        <p>Proyecto académico · Universidad del Magdalena</p>
-    </footer>
+    <div id="toast" class="toast-notificacion" role="status" aria-live="polite"></div>
 
-    <!-- LIBRERÍAS DEL MAPA: ORDEN IMPORTANTE -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 
-    <!-- Leaflet principal -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <!-- Complemento para mapa de calor -->
-    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
-
-    <!-- Código JavaScript de nuestra aplicación -->
-    <script src="script.js"></script>
-
-</body>
-
+    <script src="criticidad.js"></script>
+    <script src="resumen.js"></script>
+    <script src="mapa.js"></script>
+    <script src="filtros.js"></script>
+    <script src="captura.js"></script>
+  </body>
 </html>

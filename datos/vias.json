@@ -1,0 +1,30 @@
+{
+  "AV-UNIMAG-01": {
+    "nombre": "Tramo 1: Cruce Av. del Ferrocarril - Cra 21A (Cl. 29H / Cl. 29I)",
+    "tipo": "arterial"
+  },
+  "AV-UNIMAG-02": {
+    "nombre": "Tramo 2: Sector Cra 21A - Cra 21B (Cl. 29H / Cl. 29I)",
+    "tipo": "arterial"
+  },
+  "AV-UNIMAG-03": {
+    "nombre": "Tramo 3: Sector Cra 21B - Cra 21C (Cl. 29H / Cl. 29I)",
+    "tipo": "arterial"
+  },
+  "AV-UNIMAG-04": {
+    "nombre": "Tramo 4: Tramo Medio Comercial (Cl. 29H / Cl. 29I)",
+    "tipo": "arterial"
+  },
+  "AV-UNIMAG-05": {
+    "nombre": "Tramo 5: Sector Cra 21E (Cl. 29H / Cl. 29I)",
+    "tipo": "arterial"
+  },
+  "AV-UNIMAG-06": {
+    "nombre": "Tramo 6: Acercamiento Carrera 22 / Portal",
+    "tipo": "arterial"
+  },
+  "AV-UNIMAG-07": {
+    "nombre": "Tramo 7: Frente a Portal Universitario / Portería Principal",
+    "tipo": "arterial"
+  }
+}
