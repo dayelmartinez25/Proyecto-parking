@@ -4,59 +4,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Control de Mal Parqueo | Unimagdalena</title>
 
+    <!-- Estilos de la aplicación -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Leaflet: mapa interactivo -->
+    <!-- Estilos de Leaflet -->
     <link rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-    <!-- Librería de mapa de calor -->
-    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
 </head>
+
 <body>
 
+    <!-- ENCABEZADO -->
     <header>
         <h1>Control de Mal Parqueo</h1>
         <p>Universidad del Magdalena · Santa Marta</p>
     </header>
 
+    <!-- MENÚ DE NAVEGACIÓN -->
     <nav>
-        <button onclick="mostrarSeccion('inicio')">Inicio</button>
-        <button onclick="mostrarSeccion('registrar')">Registrar incidente</button>
-        <button onclick="mostrarSeccion('mapa')">Mapa de calor</button>
-        <button onclick="mostrarSeccion('reportes')">Reportes</button>
+        <button onclick="mostrarSeccion('inicio')">
+            Inicio
+        </button>
+
+        <button onclick="mostrarSeccion('registrar')">
+            Registrar incidente
+        </button>
+
+        <button onclick="mostrarSeccion('mapa')">
+            Mapa de calor
+        </button>
+
+        <button onclick="mostrarSeccion('reportes')">
+            Reportes
+        </button>
     </nav>
 
     <main>
+
+        <!-- SECCIÓN INICIO -->
         <section id="inicio" class="seccion activa">
+
             <h2>Panel principal</h2>
+
             <div class="estadisticas">
+
                 <article>
                     <h3 id="totalReportes">0</h3>
                     <p>Incidentes registrados</p>
                 </article>
+
                 <article>
                     <h3 id="criticidadAlta">0</h3>
                     <p>Incidentes de criticidad alta</p>
                 </article>
+
                 <article>
                     <h3 id="totalCuadras">6</h3>
                     <p>Cuadras estudiadas</p>
                 </article>
+
             </div>
+
             <h3>Bienvenido al sistema</h3>
+
             <p>
                 Registra, analiza y visualiza incidentes de mal parqueo
                 e invasión del espacio público.
             </p>
+
         </section>
 
+        <!-- SECCIÓN REGISTRAR INCIDENTE -->
         <section id="registrar" class="seccion">
+
             <h2>Registrar incidente</h2>
+
             <form id="formularioIncidente">
-                <label>Cuadra</label>
+
+                <!-- CUADRA -->
+                <label for="cuadra">Cuadra</label>
+
                 <select id="cuadra" required>
                     <option value="C1">C1</option>
                     <option value="C2">C2</option>
@@ -66,51 +96,127 @@
                     <option value="C6">C6</option>
                 </select>
 
-                <label>Categoría</label>
+                <!-- CATEGORÍA -->
+                <label for="categoria">Categoría</label>
+
                 <select id="categoria" required>
-                    <option value="doble_fila">Estacionamiento prohibido o doble fila</option>
-                    <option value="bloqueo">Bloqueo de rampa, cebra o paradero</option>
-                    <option value="anden">Invasión del andén por comercio o mercancía</option>
+                    <option value="doble_fila">
+                        Estacionamiento prohibido o doble fila
+                    </option>
+
+                    <option value="bloqueo">
+                        Bloqueo de rampa, cebra o paradero
+                    </option>
+
+                    <option value="anden">
+                        Invasión del andén por comercio o mercancía
+                    </option>
                 </select>
 
-                <label>Actor</label>
+                <!-- ACTOR -->
+                <label for="actor">Actor</label>
+
                 <select id="actor" required>
-                    <option>Vehículo particular</option>
-                    <option>Motocicleta</option>
-                    <option>Vehículo de carga descargando</option>
-                    <option>Mobiliario comercial</option>
+                    <option value="Vehículo particular">
+                        Vehículo particular
+                    </option>
+
+                    <option value="Motocicleta">
+                        Motocicleta
+                    </option>
+
+                    <option value="Vehículo de carga descargando">
+                        Vehículo de carga descargando
+                    </option>
+
+                    <option value="Mobiliario comercial">
+                        Mobiliario comercial
+                    </option>
                 </select>
 
-                <label>Franja horaria</label>
+                <!-- TIPO DE VÍA -->
+                <label for="tipoVia">Tipo de vía</label>
+
+                <select id="tipoVia" required>
+                    <option value="arterial">
+                        Vía arterial
+                    </option>
+
+                    <option value="secundaria">
+                        Vía secundaria
+                    </option>
+                </select>
+
+                <!-- FRANJA HORARIA -->
+                <label for="franja">Franja horaria</label>
+
                 <select id="franja" required>
-                    <option value="pico">Hora pico</option>
-                    <option value="valle">Hora valle</option>
+                    <option value="pico">
+                        Hora pico
+                    </option>
+
+                    <option value="valle">
+                        Hora valle
+                    </option>
                 </select>
 
-                <label>Observaciones</label>
-                <textarea id="observaciones" placeholder="Describe el incidente"></textarea>
+                <!-- OBSERVACIONES -->
+                <label for="observaciones">Observaciones</label>
 
-                <button type="submit">Guardar incidente</button>
+                <textarea
+                    id="observaciones"
+                    placeholder="Describe el incidente">
+                </textarea>
+
+                <!-- BOTÓN GUARDAR -->
+                <button type="submit">
+                    Guardar incidente
+                </button>
+
             </form>
+
         </section>
 
+        <!-- SECCIÓN MAPA -->
         <section id="mapa" class="seccion">
+
             <h2>Mapa de calor</h2>
-            <p>Visualización geográfica de los incidentes registrados.</p>
+
+            <p>
+                Visualización geográfica de los incidentes registrados.
+            </p>
+
             <div id="mapaIncidentes"></div>
+
         </section>
 
+        <!-- SECCIÓN REPORTES -->
         <section id="reportes" class="seccion">
+
             <h2>Reportes y análisis</h2>
+
             <div id="listaReportes"></div>
+
         </section>
+
     </main>
 
+    <!-- PIE DE PÁGINA -->
     <footer>
         <p>Proyecto académico · Universidad del Magdalena</p>
     </footer>
 
+    <!-- LIBRERÍAS DEL MAPA: ORDEN IMPORTANTE -->
+
+    <!-- Leaflet principal -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Complemento para mapa de calor -->
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+    <!-- Código JavaScript de nuestra aplicación -->
     <script src="script.js"></script>
+
 </body>
+
 </html>
