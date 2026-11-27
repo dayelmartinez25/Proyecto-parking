@@ -14,7 +14,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto1.jpg",
+    "foto": null,
     "observacion": "Vehículo particular estacionado sobre la calzada frente a Tiendas D1 (Cl. 29I # 21B-167), pese a contar con bahía de parqueo disponible. En hora pico reduce un carril efectivo y genera congestión vehicular continua."
   },
   {
@@ -32,7 +32,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto2.jpg",
+    "foto": null,
     "observacion": "Obstrucción múltiple sobre Cl. 29H # 21B-78: dos vehículos particulares estacionados en el borde de la calzada junto a una carretilla comercial detenida delante de ellos, reduciendo drásticamente el ancho útil y la fluidez vehicular en hora pico."
   },
   {
@@ -50,7 +50,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto3.jpg",
+    "foto": null,
     "observacion": "Puesto ambulante tipo carretilla estacionado sobre la esquina de Cl. 29H # 21F-83 junto a motocicleta detenida. Invade el paso peatonal y cierra el radio de giro de la intersección, dificultando las maniobras de cruce y elevando el riesgo de colisión en hora pico."
   },
   {
@@ -68,7 +68,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto4.jpeg",
+    "foto": null,
     "observacion": "Aglomeración de mototaxis estacionados en ambos costados de la vía destapada en el acceso de Cl. 29H con Cra. 22 (salida universitaria). El estacionamiento agrupado y los cruces intempestivos generan el mayor cuello de botella y conflicto con el flujo peatonal estudiantil."
   },
   {
@@ -86,7 +86,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto5.jpg",
+    "foto": null,
     "observacion": "Vehículo particular detenido de forma prolongada en el centro de la calzada en Cl. 29H con Cra. 22 a la espera de pasajeros, bloqueando la trayectoria de paso y obligando a los demás actores a realizar maniobras evasivas."
   },
   {
@@ -104,7 +104,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto6.jpg",
+    "foto": null,
     "observacion": "Motocicleta estacionada sobre la calzada junto al separador y paso de conexión entre vías (zona señalizada a 30 km/h). Obstruye el ángulo de giro para cambio de sentido y retrasa el paso de vehículos pesados y particulares."
   },
   {
@@ -122,7 +122,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto7.jpg",
+    "foto": null,
     "observacion": "Camioneta particular estacionada en zona prohibida demarcada sobre Cl. 29I # 21E-28. Por su envergadura ocupa gran parte del borde vial, reduce el radio de giro en la intersección y ralentiza la circulación en hora pico."
   },
   {
@@ -140,7 +140,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto8.jpg",
+    "foto": null,
     "observacion": "Dos motocicletas mal estacionadas sobre Cl. 29H # 21B-48 invadiendo aproximadamente 1,5 metros del ancho de la calzada en zona de paso de transporte público, obligando a otros motociclistas a detenerse hasta que la buseta logre franquear el estrechamiento."
   },
   {
@@ -158,7 +158,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto9.jpg",
+    "foto": null,
     "observacion": "Estacionamiento agrupado de cuatro motocicletas sobre el borde de calzada y andén frente a establecimientos comerciales en Cl. 29H # 21B-48, restando capacidad vial y peatonal durante la franja pico de la tarde."
   },
   {
@@ -176,7 +176,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto10.jpeg",
+    "foto": null,
     "observacion": "Camioneta de gran tamaño detenida obstruendo el carril derecho frente a Tiendas D1 (Cl. 29I # 21B-167), sumada a motocicletas estacionadas sobre la acera peatonal cuyas maniobras de salida interrumpen reiteradamente el flujo en hora pico."
   },
   {
@@ -194,7 +194,7 @@
       "franja": "pico",
       "tipoVia": "secundaria"
     },
-    "foto": "datos/fotos/foto11.jpg",
+    "foto": null,
     "observacion": "Dos automóviles estacionados en fila junto a tres motocicletas sobre el costado izquierdo de una vía secundaria de sección reducida. La ocupación del margen vial limita la visibilidad y compromete la seguridad de peatones y conductores."
   },
   {
@@ -212,7 +212,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto12.jpeg",
+    "foto": null,
     "observacion": "Motocarro de carga y motocicleta estacionados sobre el carril de circulación en Cl. 29I # 21B-167, generando un estrangulamiento que reduce la velocidad operativa del corredor."
   },
   {
@@ -230,7 +230,7 @@
       "franja": "pico",
       "tipoVia": "secundaria"
     },
-    "foto": "datos/fotos/foto13.jpg",
+    "foto": null,
     "observacion": "Saturación crítica en vía secundaria estrecha (2,5 a 3 metros de ancho) en Cl. 29H # 21E-30, donde aproximadamente diez motocicletas estacionadas en ambos márgenes reducen la sección transitable casi a la mitad e invaden el borde peatonal."
   },
   {
@@ -248,7 +248,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto14.jpeg",
+    "foto": null,
     "observacion": "Motocicleta estacionada sobre la calzada en Cl. 29H # 21F-78 en proximidad a una intersección vial, incrementando la congestión y dificultando las maniobras de cambio de dirección en hora pico."
   },
   {
@@ -266,7 +266,7 @@
       "franja": "pico",
       "tipoVia": "arterial"
     },
-    "foto": "datos/fotos/foto15.jpeg",
+    "foto": null,
     "observacion": "Tres motocicletas y un automóvil blanco estacionados frente a un restaurante en Cl. 29H # 21B-78, ocupando más del 30 % del ancho de la calzada y deteriorando severamente el nivel de servicio vial durante la hora pico."
   },
   {
