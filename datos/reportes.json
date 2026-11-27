@@ -275,17 +275,17 @@
     "direccion": "Frente a Portal Universitario (Portería Principal)",
     "lat": 11.22572,
     "lng": -74.18935,
-    "fecha_hora": "2026-11-26T07:20:00",
+    "fecha_hora": "2026-11-26T14:03:00",
     "categoria": "obstaculizacion_paradero",
     "actor": "Taxi",
     "criticidad": {
-      "puntaje": 8,
-      "nivel": "Alto",
-      "franja": "pico",
+      "puntaje": 6,
+      "nivel": "Medio",
+      "franja": "valle",
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Fila de taxis detenidos sobre la zona de ascenso y descenso frente al Portal Universitario durante el ingreso académico de las 7:30 a. m., bloqueando el acceso de rutas de transporte colectivo."
+    "observacion": "Fila de taxis detenidos sobre la zona de ascenso y descenso frente al Portal Universitario durante la franja de la tarde (2:00 p. m. - 3:00 p. m.), ocupando el acceso de rutas de transporte colectivo."
   },
   {
     "id": "REP-017",
@@ -293,17 +293,17 @@
     "direccion": "Portal Universitario - Costado Cra. 22",
     "lat": 11.22566,
     "lng": -74.18944,
-    "fecha_hora": "2026-11-26T12:15:00",
+    "fecha_hora": "2026-11-26T14:07:00",
     "categoria": "bloqueo_carril",
     "actor": "Mototaxi",
     "criticidad": {
-      "puntaje": 9,
+      "puntaje": 7,
       "nivel": "Alto",
-      "franja": "pico",
+      "franja": "valle",
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Concentración de mototaxis ocupando el carril derecho en la salida del mediodía frente al Portal Universitario, generando represa vehicular hacia la Carrera 22."
+    "observacion": "Concentración de mototaxis ocupando el carril derecho en la franja de 2:00 p. m. a 3:00 p. m. frente al Portal Universitario, reduciendo el espacio de giro hacia la Carrera 22."
   },
   {
     "id": "REP-018",
@@ -311,17 +311,17 @@
     "direccion": "Andén acceso peatonal Portal Universitario",
     "lat": 11.22578,
     "lng": -74.18928,
-    "fecha_hora": "2026-11-26T17:25:00",
+    "fecha_hora": "2026-11-26T14:11:00",
     "categoria": "invasion_anden",
     "actor": "Vendedor ambulante",
     "criticidad": {
-      "puntaje": 8,
-      "nivel": "Alto",
-      "franja": "pico",
+      "puntaje": 6,
+      "nivel": "Medio",
+      "franja": "valle",
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Puestos estacionarios de alimentos ubicados sobre la franja de circulación peatonal frente a la portería principal, obligando a los estudiantes a descender a la calzada."
+    "observacion": "Puestos estacionarios de alimentos ubicados sobre la franja de circulación peatonal frente a la portería principal entre las 2:00 p. m. y las 3:00 p. m., obligando a los estudiantes a descender a la calzada."
   },
   {
     "id": "REP-019",
@@ -329,7 +329,7 @@
     "direccion": "Cl. 29H3 frente a bahía universitaria",
     "lat": 11.2256,
     "lng": -74.18952,
-    "fecha_hora": "2026-11-26T10:10:00",
+    "fecha_hora": "2026-11-26T14:15:00",
     "categoria": "parqueo_zona_prohibida",
     "actor": "Vehículo particular",
     "criticidad": {
@@ -339,7 +339,7 @@
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Automóvil particular estacionado en zona demarcada con prohibición frente al acceso universitario en franja valle de media mañana."
+    "observacion": "Automóvil particular estacionado en zona demarcada con prohibición frente al acceso universitario en la franja de 2:00 p. m. a 3:00 p. m."
   },
   {
     "id": "REP-020",
@@ -347,17 +347,17 @@
     "direccion": "Cruce Av. del Ferrocarril con Cl. 29H3",
     "lat": 11.22315,
     "lng": -74.19285,
-    "fecha_hora": "2026-11-26T07:35:00",
+    "fecha_hora": "2026-11-26T14:19:00",
     "categoria": "obstaculizacion_paradero",
     "actor": "Buseta / Transporte público",
     "criticidad": {
-      "puntaje": 8,
-      "nivel": "Alto",
-      "franja": "pico",
+      "puntaje": 6,
+      "nivel": "Medio",
+      "franja": "valle",
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Detención prolongada de buseta de transporte público en la boca de entrada de la Cl. 29H3 desde la Av. del Ferrocarril, bloqueando el giro de ingreso al corredor."
+    "observacion": "Detención prolongada de buseta de transporte público en la boca de entrada de la Cl. 29H3 desde la Av. del Ferrocarril durante el recorrido de la tarde (2:00 p. m. - 3:00 p. m.)."
   },
   {
     "id": "REP-021",
@@ -365,17 +365,17 @@
     "direccion": "Cl. 29H3 # 19A-24 (Esquina Av. Ferrocarril)",
     "lat": 11.22324,
     "lng": -74.19272,
-    "fecha_hora": "2026-11-26T12:25:00",
+    "fecha_hora": "2026-11-26T14:23:00",
     "categoria": "doble_fila",
     "actor": "Taxi",
     "criticidad": {
-      "puntaje": 9,
+      "puntaje": 7,
       "nivel": "Alto",
-      "franja": "pico",
+      "franja": "valle",
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Taxis estacionados en doble fila esperando pasajeros en la intersección con Av. del Ferrocarril, reduciendo la capacidad de evacuación del corredor."
+    "observacion": "Taxis estacionados en doble fila esperando pasajeros en la intersección con Av. del Ferrocarril en franja vespertina valle, reduciendo el ancho de paso."
   },
   {
     "id": "REP-022",
@@ -383,7 +383,7 @@
     "direccion": "Cl. 29H3 entre Av. Ferrocarril y Cra. 21A",
     "lat": 11.22335,
     "lng": -74.1926,
-    "fecha_hora": "2026-11-26T14:40:00",
+    "fecha_hora": "2026-11-26T14:27:00",
     "categoria": "invasion_anden",
     "actor": "Vendedor ambulante",
     "criticidad": {
@@ -393,7 +393,7 @@
       "tipoVia": "secundaria"
     },
     "foto": null,
-    "observacion": "Carretilla estacionada parcialmente sobre el andén norte en horario valle, con impacto bajo sobre el flujo vehicular."
+    "observacion": "Carretilla estacionada parcialmente sobre el andén norte en horario de 2:00 p. m. a 3:00 p. m., con impacto moderado sobre la movilidad peatonal."
   },
   {
     "id": "REP-023",
@@ -401,7 +401,7 @@
     "direccion": "Cl. 29H3 Sector Cra. 21A - Cra. 21B",
     "lat": 11.22368,
     "lng": -74.19225,
-    "fecha_hora": "2026-11-26T09:45:00",
+    "fecha_hora": "2026-11-26T14:31:00",
     "categoria": "parqueo_zona_prohibida",
     "actor": "Camión de reparto",
     "criticidad": {
@@ -411,7 +411,7 @@
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Vehículo de distribución de bebidas estacionado sobre el costado derecho durante maniobra de descargue comercial en franja valle."
+    "observacion": "Vehículo de distribución de bebidas estacionado sobre el costado derecho durante maniobra de descargue comercial entre 2:00 p. m. y 3:00 p. m."
   },
   {
     "id": "REP-024",
@@ -419,7 +419,7 @@
     "direccion": "Cl. 29H3 # 21A-52",
     "lat": 11.2238,
     "lng": -74.1921,
-    "fecha_hora": "2026-11-26T15:15:00",
+    "fecha_hora": "2026-11-26T14:35:00",
     "categoria": "parqueo_zona_prohibida",
     "actor": "Vehículo particular",
     "criticidad": {
@@ -429,7 +429,7 @@
       "tipoVia": "secundaria"
     },
     "foto": null,
-    "observacion": "Vehículo particular estacionado sobre margen residencial de la Cl. 29H3 en horario de baja demanda vehicular."
+    "observacion": "Vehículo particular estacionado sobre margen residencial de la Cl. 29H3 en horario valle de la tarde."
   },
   {
     "id": "REP-025",
@@ -437,17 +437,17 @@
     "direccion": "Cl. 29H3 acercamiento Carrera 22",
     "lat": 11.22536,
     "lng": -74.18998,
-    "fecha_hora": "2026-11-26T12:35:00",
+    "fecha_hora": "2026-11-26T14:39:00",
     "categoria": "doble_fila",
     "actor": "Taxi",
     "criticidad": {
-      "puntaje": 9,
+      "puntaje": 7,
       "nivel": "Alto",
-      "franja": "pico",
+      "franja": "valle",
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Taxis detenidos en doble fila antes del cruce con Carrera 22 durante el cambio de jornada académica del mediodía."
+    "observacion": "Taxis detenidos en doble fila antes del cruce con Carrera 22 durante la franja de 2:00 p. m. a 3:00 p. m."
   },
   {
     "id": "REP-026",
@@ -455,17 +455,17 @@
     "direccion": "Esquina Cl. 29H3 con Carrera 22",
     "lat": 11.22552,
     "lng": -74.18975,
-    "fecha_hora": "2026-11-26T07:45:00",
+    "fecha_hora": "2026-11-26T14:43:00",
     "categoria": "obstaculizacion_paradero",
     "actor": "Buseta / Transporte público",
     "criticidad": {
-      "puntaje": 8,
-      "nivel": "Alto",
-      "franja": "pico",
+      "puntaje": 6,
+      "nivel": "Medio",
+      "franja": "valle",
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Buseta detenida sobre la esquina de Carrera 22 dejando pasajeros fuera de bahía, bloqueando la visibilidad del cruce."
+    "observacion": "Buseta detenida sobre la esquina de Carrera 22 dejando pasajeros fuera de bahía en el muestreo de la tarde (2:00 p. m. - 3:00 p. m.)."
   },
   {
     "id": "REP-027",
@@ -473,7 +473,7 @@
     "direccion": "Cl. 29H3 Sector Cra. 21E",
     "lat": 11.22492,
     "lng": -74.19055,
-    "fecha_hora": "2026-11-26T11:10:00",
+    "fecha_hora": "2026-11-26T14:47:00",
     "categoria": "parqueo_zona_prohibida",
     "actor": "Camión de reparto",
     "criticidad": {
@@ -483,7 +483,7 @@
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Camión de reparto estacionado frente a tienda de barrio sobre Cl. 29H3 en franja valle, ocupando medio carril."
+    "observacion": "Camión de reparto estacionado frente a tienda de barrio sobre Cl. 29H3 entre las 2:00 p. m. y las 3:00 p. m., ocupando medio carril."
   },
   {
     "id": "REP-028",
@@ -491,7 +491,7 @@
     "direccion": "Cl. 29I Sector Comercial Cra. 21D",
     "lat": 11.22418,
     "lng": -74.19075,
-    "fecha_hora": "2026-11-26T10:40:00",
+    "fecha_hora": "2026-11-26T14:51:00",
     "categoria": "invasion_anden",
     "actor": "Mototaxi",
     "criticidad": {
@@ -501,7 +501,7 @@
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Motocicletas estacionadas sobre la acera frente a locales de fotocopiado y cafeterías en horario valle."
+    "observacion": "Motocicletas estacionadas sobre la acera frente a locales de fotocopiado y cafeterías en la franja de 2:00 p. m. a 3:00 p. m."
   },
   {
     "id": "REP-029",
@@ -509,7 +509,7 @@
     "direccion": "Cl. 29H3 entre Cra. 21B y Cra. 21C",
     "lat": 11.22434,
     "lng": -74.19142,
-    "fecha_hora": "2026-11-26T16:10:00",
+    "fecha_hora": "2026-11-26T14:54:00",
     "categoria": "parqueo_zona_prohibida",
     "actor": "Vehículo particular",
     "criticidad": {
@@ -519,7 +519,7 @@
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Automóvil estacionado en zona señalizada con prohibición de parqueo antes del inicio de la hora pico vespertina."
+    "observacion": "Automóvil estacionado en zona señalizada con prohibición de parqueo durante la franja vespertina valle (2:00 p. m. - 3:00 p. m.)."
   },
   {
     "id": "REP-030",
@@ -527,16 +527,16 @@
     "direccion": "Cl. 29H3 Frente a Portal Universitario (Costado Norte)",
     "lat": 11.22575,
     "lng": -74.18931,
-    "fecha_hora": "2026-11-26T18:15:00",
+    "fecha_hora": "2026-11-26T14:58:00",
     "categoria": "bloqueo_carril",
     "actor": "Taxi",
     "criticidad": {
-      "puntaje": 9,
+      "puntaje": 7,
       "nivel": "Alto",
-      "franja": "pico",
+      "franja": "valle",
       "tipoVia": "arterial"
     },
     "foto": null,
-    "observacion": "Acumulación de taxis y vehículos particulares en espera frente al Portal Universitario al cierre de la jornada vespertina, saturando ambos sentidos de circulación."
+    "observacion": "Taxis y vehículos particulares en espera frente al Portal Universitario durante el muestreo de 2:00 p. m. a 3:00 p. m., reduciendo el carril norte de circulación."
   }
 ]
