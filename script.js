@@ -284,6 +284,135 @@ function aplicarFiltros() {
 }
 
 
+ // ==========================================
+ // RANKING DE LAS CINCO CUADRAS
+ // ==========================================
+
+function crearRankingCuadras() {
+
+    if (document.getElementById("rankingCuadras")) return;
+
+    const ranking = document.createElement("div");
+
+    ranking.id = "rankingCuadras";
+    ranking.style.marginBottom = "25px";
+
+    const panelFiltros = document.getElementById("panelFiltros");
+
+    panelFiltros.parentNode.insertBefore(
+        ranking,
+        panelFiltros
+    );
+}
+
+
+function actualizarRankingCuadras() {
+
+    const contenedor = document.getElementById("rankingCuadras");
+
+    if (!contenedor) return;
+
+    contenedor.innerHTML = "";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Top 5 cuadras con mayor criticidad";
+
+    const descripcion = document.createElement("p");
+    descripcion.textContent =
+        "Ranking calculado con la suma de los puntajes de todos los incidentes registrados.";
+
+    contenedor.append(titulo, descripcion);
+
+    if (reportes.length === 0) {
+
+        const mensaje = document.createElement("p");
+        mensaje.textContent =
+            "Todavía no hay incidentes para calcular el ranking.";
+
+        contenedor.appendChild(mensaje);
+        return;
+    }
+
+    const resumenCuadras = {};
+
+    reportes.forEach(reporte => {
+
+        const cuadra = reporte.cuadra;
+
+        if (!resumenCuadras[cuadra]) {
+
+            resumenCuadras[cuadra] = {
+                cantidad: 0,
+                puntajeTotal: 0,
+                niveles: {
+                    Bajo: 0,
+                    Medio: 0,
+                    Alto: 0
+                }
+            };
+        }
+
+        resumenCuadras[cuadra].cantidad++;
+
+        resumenCuadras[cuadra].puntajeTotal +=
+            Number(reporte.puntaje) || 0;
+
+        if (resumenCuadras[cuadra].niveles[reporte.nivel] !== undefined) {
+            resumenCuadras[cuadra].niveles[reporte.nivel]++;
+        }
+    });
+
+    const rankingOrdenado = Object.entries(resumenCuadras)
+        .map(([cuadra, datos]) => {
+
+            const nivelPredominante = Object.entries(datos.niveles)
+                .sort((a, b) => b[1] - a[1])[0][0];
+
+            return {
+                cuadra: cuadra,
+                cantidad: datos.cantidad,
+                puntajeTotal: datos.puntajeTotal,
+                nivel: nivelPredominante
+            };
+        })
+        .sort((a, b) =>
+            b.puntajeTotal - a.puntajeTotal ||
+            b.cantidad - a.cantidad ||
+            a.cuadra.localeCompare(b.cuadra)
+        )
+        .slice(0, 5);
+
+    rankingOrdenado.forEach((dato, indice) => {
+
+        const tarjeta = document.createElement("article");
+
+        tarjeta.style.padding = "14px";
+        tarjeta.style.marginBottom = "10px";
+        tarjeta.style.border = "1px solid #ccd5df";
+        tarjeta.style.borderRadius = "8px";
+
+        const nombre = document.createElement("h4");
+        nombre.textContent =
+            (indice + 1) + ". Cuadra " + dato.cuadra;
+
+        const cantidad = document.createElement("p");
+        cantidad.textContent =
+            "Incidentes registrados: " + dato.cantidad;
+
+        const puntaje = document.createElement("p");
+        puntaje.textContent =
+            "Puntaje acumulado: " + dato.puntajeTotal;
+
+        const nivel = document.createElement("p");
+        nivel.textContent =
+            "Nivel predominante: " + dato.nivel;
+
+        tarjeta.append(nombre, cantidad, puntaje, nivel);
+
+        contenedor.appendChild(tarjeta);
+    });
+}
+
 // ==========================================
 // MOSTRAR REPORTES
 // ==========================================
@@ -291,6 +420,11 @@ function aplicarFiltros() {
 function mostrarReportes() {
 
     crearFiltros();
+
+    crearRankingCuadras();
+
+    actualizarRankingCuadras();
+
     aplicarFiltros();
 }
 
