@@ -1,10 +1,10 @@
 
 // ==========================================
 // CONTROL DE MAL PARQUEO
-// Sistema de registro y cálculo de criticidad
+// Sistema de registro, criticidad y filtros
 // ==========================================
 
-// Recuperar reportes guardados en el navegador
+// Recuperar reportes guardados
 let reportes = JSON.parse(
     localStorage.getItem("reportesMalParqueo")
 ) || [];
@@ -15,10 +15,32 @@ let marcadores = null;
 
 
 // ==========================================
-// NAVEGACIÓN ENTRE SECCIONES
+// NOMBRES PARA MOSTRAR EN PANTALLA
+// ==========================================
+
+const nombresCategoria = {
+    doble_fila: "Estacionamiento prohibido o doble fila",
+    bloqueo: "Bloqueo de rampa, cebra o paradero",
+    anden: "Invasión del andén"
+};
+
+const nombresFranja = {
+    pico: "Hora pico",
+    valle: "Hora valle"
+};
+
+const nombresVia = {
+    arterial: "Vía arterial",
+    secundaria: "Vía secundaria"
+};
+
+
+// ==========================================
+// NAVEGACIÓN
 // ==========================================
 
 function mostrarSeccion(nombre) {
+
     document.querySelectorAll(".seccion").forEach(seccion => {
         seccion.classList.remove("activa");
     });
@@ -34,6 +56,10 @@ function mostrarSeccion(nombre) {
                 actualizarMapa();
             }
         }, 100);
+    }
+
+    if (nombre === "reportes") {
+        mostrarReportes();
     }
 }
 
@@ -83,10 +109,11 @@ function calcularCriticidad(categoria, tipoVia, franja) {
 
 
 // ==========================================
-// GUARDAR REPORTES
+// GUARDAR EN EL NAVEGADOR
 // ==========================================
 
 function guardarEnNavegador() {
+
     localStorage.setItem(
         "reportesMalParqueo",
         JSON.stringify(reportes)
@@ -110,12 +137,150 @@ function actualizarEstadisticas() {
     document.getElementById("criticidadAlta").textContent =
         altos;
 
-    const cuadras = new Set(
-        reportes.map(reporte => reporte.cuadra)
-    );
-
-    // Se muestran las 6 cuadras del estudio
     document.getElementById("totalCuadras").textContent = 6;
+}
+
+
+// ==========================================
+// CREAR FILTROS
+// ==========================================
+
+function crearFiltros() {
+
+    const contenedor = document.getElementById("listaReportes");
+
+    // Evitar crear los filtros varias veces
+    if (document.getElementById("filtroCuadra")) return;
+
+    const panel = document.createElement("div");
+
+    panel.id = "panelFiltros";
+    panel.style.display = "grid";
+    panel.style.gridTemplateColumns =
+        "repeat(auto-fit, minmax(180px, 1fr))";
+    panel.style.gap = "12px";
+    panel.style.marginBottom = "20px";
+
+    const filtros = [
+        {
+            id: "filtroCuadra",
+            etiqueta: "Filtrar por cuadra",
+            opciones: [
+                ["", "Todas las cuadras"],
+                ["C1", "C1"],
+                ["C2", "C2"],
+                ["C3", "C3"],
+                ["C4", "C4"],
+                ["C5", "C5"],
+                ["C6", "C6"]
+            ]
+        },
+        {
+            id: "filtroCategoria",
+            etiqueta: "Filtrar por categoría",
+            opciones: [
+                ["", "Todas las categorías"],
+                ["doble_fila", "Estacionamiento prohibido o doble fila"],
+                ["bloqueo", "Bloqueo de rampa, cebra o paradero"],
+                ["anden", "Invasión del andén"]
+            ]
+        },
+        {
+            id: "filtroActor",
+            etiqueta: "Filtrar por actor",
+            opciones: [
+                ["", "Todos los actores"],
+                ["Vehículo particular", "Vehículo particular"],
+                ["Motocicleta", "Motocicleta"],
+                ["Vehículo de carga descargando", "Vehículo de carga descargando"],
+                ["Mobiliario comercial", "Mobiliario comercial"]
+            ]
+        },
+        {
+            id: "filtroFranja",
+            etiqueta: "Filtrar por horario",
+            opciones: [
+                ["", "Todas las franjas"],
+                ["pico", "Hora pico"],
+                ["valle", "Hora valle"]
+            ]
+        }
+    ];
+
+    filtros.forEach(filtro => {
+
+        const grupo = document.createElement("div");
+
+        const etiqueta = document.createElement("label");
+        etiqueta.textContent = filtro.etiqueta;
+        etiqueta.htmlFor = filtro.id;
+        etiqueta.style.display = "block";
+        etiqueta.style.marginBottom = "5px";
+
+        const select = document.createElement("select");
+        select.id = filtro.id;
+        select.style.width = "100%";
+        select.style.padding = "10px";
+        select.style.borderRadius = "6px";
+
+        filtro.opciones.forEach(opcion => {
+
+            const elemento = document.createElement("option");
+
+            elemento.value = opcion[0];
+            elemento.textContent = opcion[1];
+
+            select.appendChild(elemento);
+        });
+
+        select.addEventListener("change", aplicarFiltros);
+
+        grupo.append(etiqueta, select);
+        panel.appendChild(grupo);
+    });
+
+    const botonLimpiar = document.createElement("button");
+
+    botonLimpiar.textContent = "Limpiar filtros";
+    botonLimpiar.type = "button";
+
+    botonLimpiar.addEventListener("click", () => {
+
+        filtros.forEach(filtro => {
+            document.getElementById(filtro.id).value = "";
+        });
+
+        aplicarFiltros();
+    });
+
+    panel.appendChild(botonLimpiar);
+
+    contenedor.parentNode.insertBefore(panel, contenedor);
+}
+
+
+// ==========================================
+// APLICAR FILTROS
+// ==========================================
+
+function aplicarFiltros() {
+
+    const cuadra = document.getElementById("filtroCuadra").value;
+    const categoria = document.getElementById("filtroCategoria").value;
+    const actor = document.getElementById("filtroActor").value;
+    const franja = document.getElementById("filtroFranja").value;
+
+    const filtrados = reportes.filter(reporte => {
+
+        return (
+            (!cuadra || reporte.cuadra === cuadra) &&
+            (!categoria || reporte.categoria === categoria) &&
+            (!actor || reporte.actor === actor) &&
+            (!franja || reporte.franja === franja)
+        );
+    });
+
+    dibujarReportes(filtrados);
 }
 
 
@@ -125,20 +290,45 @@ function actualizarEstadisticas() {
 
 function mostrarReportes() {
 
-    const contenedor = document.getElementById("listaReportes");
+    crearFiltros();
+    aplicarFiltros();
+}
 
-    if (reportes.length === 0) {
-        contenedor.innerHTML = "<p>No hay incidentes registrados.</p>";
-        return;
-    }
+
+// ==========================================
+// DIBUJAR REPORTES EN PANTALLA
+// ==========================================
+
+function dibujarReportes(datos) {
+
+    const contenedor = document.getElementById("listaReportes");
 
     contenedor.innerHTML = "";
 
-    reportes.forEach(reporte => {
+    const resumen = document.createElement("p");
+
+    resumen.textContent =
+        "Mostrando " + datos.length +
+        " de " + reportes.length + " incidentes.";
+
+    contenedor.appendChild(resumen);
+
+    if (datos.length === 0) {
+
+        const mensaje = document.createElement("p");
+
+        mensaje.textContent =
+            "No hay incidentes que coincidan con los filtros seleccionados.";
+
+        contenedor.appendChild(mensaje);
+        return;
+    }
+
+    datos.forEach(reporte => {
 
         const tarjeta = document.createElement("article");
 
-        tarjeta.style.padding = "12px";
+        tarjeta.style.padding = "15px";
         tarjeta.style.marginBottom = "12px";
         tarjeta.style.border = "1px solid #ccd5df";
         tarjeta.style.borderRadius = "8px";
@@ -147,20 +337,46 @@ function mostrarReportes() {
         titulo.textContent = reporte.id;
 
         const detalle = document.createElement("p");
+
         detalle.textContent =
-            `Cuadra: ${reporte.cuadra} | ` +
-            `Categoría: ${reporte.categoria} | ` +
-            `Actor: ${reporte.actor}`;
+            "Cuadra: " + reporte.cuadra +
+            " | Categoría: " +
+            (nombresCategoria[reporte.categoria] || reporte.categoria) +
+            " | Actor: " + reporte.actor;
+
+        const via = document.createElement("p");
+
+        via.textContent =
+            "Tipo de vía: " +
+            (nombresVia[reporte.tipoVia] || "No especificado");
+
+        const horario = document.createElement("p");
+
+        horario.textContent =
+            "Franja: " +
+            (nombresFranja[reporte.franja] || reporte.franja);
 
         const resultado = document.createElement("p");
+
         resultado.textContent =
-            `Criticidad: ${reporte.puntaje}/9 - ${reporte.nivel}`;
+            "Criticidad: " + reporte.puntaje +
+            "/9 - " + reporte.nivel;
 
         const observaciones = document.createElement("p");
-        observaciones.textContent =
-            `Observaciones: ${reporte.observaciones || "Sin observaciones"}`;
 
-        tarjeta.append(titulo, detalle, resultado, observaciones);
+        observaciones.textContent =
+            "Observaciones: " +
+            (reporte.observaciones || "Sin observaciones");
+
+        tarjeta.append(
+            titulo,
+            detalle,
+            via,
+            horario,
+            resultado,
+            observaciones
+        );
+
         contenedor.appendChild(tarjeta);
     });
 }
@@ -206,15 +422,16 @@ function actualizarMapa() {
 
     if (!mapa || !capaCalor || !marcadores) return;
 
-    // Todavía no se dibujan puntos:
-    // faltan las coordenadas reales de los registros.
+    // Esperamos las coordenadas reales
+    // para representar los incidentes.
+
     capaCalor.setLatLngs([]);
     marcadores.clearLayers();
 }
 
 
 // ==========================================
-// REGISTRAR NUEVO INCIDENTE
+// REGISTRAR INCIDENTES
 // ==========================================
 
 document.getElementById("formularioIncidente")
@@ -252,7 +469,7 @@ document.getElementById("formularioIncidente")
             franja: franja,
 
             observaciones:
-                document.getElementById("observaciones").value,
+                document.getElementById("observaciones").value.trim(),
 
             puntaje: resultado.puntaje,
 
